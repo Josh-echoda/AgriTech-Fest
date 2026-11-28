@@ -66,21 +66,24 @@ const farmerImage = 'https://images.pexels.com/photos/34182310/pexels-photo-3418
 
 
 
+// Change this one line once the 2027 dates are fixed, e.g. 'Kano, Nigeria · July 2027'.
+const FEST_WHEN = 'Kano, Nigeria · 2027 · New dates announced soon';
+
 const supporterLogos = [
 
   { name: 'e360 Technologies Ltd', src: '/assets/partners/e360.png' },
 
   { name: 'FaWCOS', src: '/assets/partners/fawcos.png' },
 
-  { name: 'Kano State Government', src: '/assets/partners/kano-state.png' },
+  // Kano State Government and Ministry of Agriculture logos removed until they confirm support in writing (Nov 2026).
 
-  { name: 'Kano State Ministry of Agriculture', src: '/assets/partners/ministry-of-agriculture.png' },
 
-  { name: 'Cool FM Kano', src: '/assets/partners/cool-fm-kano.png' },
 
-  { name: 'Arewa Radio 93.1', src: '/assets/partners/arewa-fm.png' },
+  // { name: 'Cool FM Kano', src: '/assets/partners/cool-fm-kano.png' }, // restore once the partnership letter is signed
 
-  { name: 'Wazobia FM 95.1 Kano', src: '/assets/partners/wazobia-fm.png' },
+  // { name: 'Arewa Radio 93.1', src: '/assets/partners/arewa-fm.png' }, // restore once the partnership letter is signed
+
+  // { name: 'Wazobia FM 95.1 Kano', src: '/assets/partners/wazobia-fm.png' }, // restore once the partnership letter is signed
 
 ];
 
@@ -140,13 +143,12 @@ const programmeDays = [
 
     tab: 'Day 01 · Cultivate',
 
-    intro: 'Venue: University Theatre (500–600 capacity). Focus: Student Engagement, Career Pathways, Agri-tech Showcase.',
+    intro: 'Venue: Audu Bako College of Agriculture, Dambatta. Focus: Student Engagement, Career Pathways, Agri-tech Showcase.',
 
     sessions: [
 
-      ['7:00 AM', 'Pre-event farm visit', 'Morning visit to a local farmers\' settlement for documentary filming and farmer interviews.'],
 
-      ['9:00 AM', 'Opening', 'Registration, welcome by SUG President, opening remarks by Provost/Dean of Students.'],
+      ['9:00 AM', 'Opening', 'Registration, welcome address and opening remarks.'],
 
       ['10:30 AM', 'Keynote', "Keynote Address: 'The Future of Farming in Africa' by an international expert."],
 
@@ -172,11 +174,10 @@ const programmeDays = [
 
     tab: 'Day 02 · Engineer',
 
-    intro: 'Venue: BUK New Site Campus. Focus: Farmer Inclusion, Inter-University Exchange, Agri-Business.',
+    intro: 'Venue: Bayero University Kano, New Campus. Focus: Farmer Inclusion, Inter-University Exchange, Agri-Business.',
 
     sessions: [
 
-      ['7:00 AM', 'Pre-event farm visit', 'Morning visit to a local farmers\' settlement for documentary filming and farmer interviews.'],
 
       ['9:30 AM', 'Opening', 'Welcome address and introductions from partner university leadership.'],
 
@@ -208,7 +209,7 @@ const programmeDays = [
 
     sessions: [
 
-      ['9:00 AM', 'Opening ceremony', 'Red carpet arrival, national anthem and dignitaries\' welcome with commissioners, FAO and major companies.'],
+      ['9:00 AM', 'Opening ceremony', 'Arrival, national anthem and welcome of guests.'],
 
       ['9:45 AM', 'Keynote', 'Government\'s Agricultural Development Agenda for Northern Nigeria.'],
 
@@ -222,7 +223,7 @@ const programmeDays = [
 
       ['1:00 PM', 'Meat & meet', 'High-level networking lunch for government officials, sponsors and partners.'],
 
-      ['2:00 PM', 'Pitch competition', 'Grand finale: five student innovator finalists present to commissioners, investors and agri-experts, followed by the FAWCOS launch.'],
+      ['2:00 PM', 'Pitch competition', 'Grand finale: five student innovator finalists present to commissioners, investors and agri-experts, followed by the FaWCOS launch.'],
 
       ['3:30 PM', 'Awards', 'Winner announcement, prize presentation and sponsor recognition ceremony.'],
 
@@ -240,7 +241,7 @@ const programmeDays = [
 
 function Mark({ light = false }: { light?: boolean }) {
 
-  return <img className={`brand-logo ${light ? 'brand-logo-light' : ''}`} src={light ? '/assets/images/LOGO_BRIGHT_.png' : '/assets/images/LOGO_DARK_.png'} alt="Agri-Tech Fest 2026" />;
+  return <img className={`brand-logo ${light ? 'brand-logo-light' : ''}`} src={light ? '/assets/images/LOGO_BRIGHT_.png' : '/assets/images/LOGO_DARK_.png'} alt="Agri-Tech Fest 2027" />;
 
 }
 
@@ -488,11 +489,11 @@ function HomePage() {
 
           <div className="hero-grid" />
 
-          <div className="hero-year" aria-hidden="true">2026</div>
+          <div className="hero-year" aria-hidden="true">2027</div>
 
           <div className="container hero-content">
 
-            <div className="hero-copy"><h1>Where the future of Food <em>Begins.</em></h1><p className="hero-description">The conference bringing Africa’s agritech ecosystem together to connect, collaborate, exchange ideas and celebrate the technologies and people transforming agriculture across the continent.</p><div className="hero-buttons"><button className="button button-lime" onClick={() => scrollTo('tickets')}>Secure your spot</button><button className="button button-outline" onClick={() => navigate('/sponsors-partners')}>Become a sponsor</button></div></div>
+            <div className="hero-copy"><h1>Where the future of Food <em>Begins.</em></h1><p className="hero-when" style={{ fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', fontSize: 14, margin: '0 0 14px', opacity: 0.92 }}>{FEST_WHEN}</p><p className="hero-description">The conference bringing Africa’s agritech ecosystem together to connect, collaborate, exchange ideas and celebrate the technologies and people transforming agriculture across the continent.</p><div className="hero-buttons"><button className="button button-lime" onClick={() => scrollTo('tickets')}>Secure your spot</button><button className="button button-outline" onClick={() => navigate('/sponsors-partners')}>Become a sponsor</button></div></div>
 
 
 
@@ -514,7 +515,7 @@ function HomePage() {
 
 
 
-        <section className="numbers container" aria-label="Event at a glance"><div className="numbers-grid"><CountUpStat value={3} label="days" /><CountUpStat value={3} label="venues" /><CountUpStat value={3000} label="participants" /><CountUpStat value={10} suffix="+" label="speakers" /><CountUpStat value={20} suffix="+" label="exhibitors" /><CountUpStat value={5} label="battlefield finalists" /></div></section>
+        <section className="numbers container" aria-label="Event at a glance"><div className="numbers-grid"><CountUpStat value={3} label="days" /><CountUpStat value={3} label="venues" /><CountUpStat value={3000} label="target participants" /><CountUpStat value={10} suffix="+" label="target speakers" /><CountUpStat value={20} suffix="+" label="target exhibitors" /><CountUpStat value={5} label="battlefield finalists" /></div></section>
 
 
 
@@ -667,7 +668,7 @@ function AboutPage() {
 
         <section className="about-page-copy"><p>It is designed as a working event, not just a conference: a place to discover useful technology, learn from people doing the work and build relationships that can lead to pilots, partnerships and investment.</p><p>Kano gives the festival access to a dense agricultural ecosystem, strong institutions and the kind of energy that makes innovation feel grounded in reality.</p></section>
 
-        <section className="about-page-numbers" aria-label="Event at a glance"><CountUpStat value={3} label="days" /><CountUpStat value={3} label="experiences" /><CountUpStat value={3000} label="participants" /><CountUpStat value={20} suffix="+" label="exhibitors" /><CountUpStat value={10} suffix="+" label="speakers" /><CountUpStat value={5} label="battlefield finalists" /></section>
+        <section className="about-page-numbers" aria-label="Event at a glance"><CountUpStat value={3} label="days" /><CountUpStat value={3} label="experiences" /><CountUpStat value={3000} label="target participants" /><CountUpStat value={20} suffix="+" label="target exhibitors" /><CountUpStat value={10} suffix="+" label="target speakers" /><CountUpStat value={5} label="battlefield finalists" /></section>
 
         <section className="about-page-promise"><header><p className="eyebrow light-eyebrow"><span /> What the festival creates</p><h2>Come for the ideas.<br /><em>Leave with momentum.</em></h2></header><div>{promiseItems.map(([title, subtitle, copy], index) => <article key={title}><span>0{index + 1}</span><small>{title}</small><h3>{subtitle}</h3><p>{copy}</p></article>)}</div></section>
 
@@ -695,7 +696,7 @@ function ProgrammePage() {
     return () => { window.removeEventListener('popstate', sync); window.removeEventListener('hashchange', sync); };
   }, []);
   const downloadProgramme = () => {
-    const content = ['AGRITECH FEST 2026 — EVENT PROGRAMME', ...programmeDays.flatMap(item => [item.tab, item.intro, ...item.sessions.map(([time, title, description]) => time + ' | ' + title + '\n' + description), ''])].join('\n\n');
+    const content = ['AGRITECH FEST 2027 — DRAFT PROGRAMME', ...programmeDays.flatMap(item => [item.tab, item.intro, ...item.sessions.map(([time, title, description]) => time + ' | ' + title + '\n' + description), ''])].join('\n\n');
     const url = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = url; link.download = 'AgriTech-Fest-Event-Programme.txt'; link.click();
@@ -718,7 +719,7 @@ function ProgrammePage() {
 
           <div><h2>Three days.<br /><em>One connected journey.</em></h2></div>
 
-          <p>This is the full three-day schedule for AgriTech Fest 2026. Each day has its own focus, venue and audience, with a mix of keynotes, panels, training, exhibition time and fun engagement moments.</p>
+          <p>This is the draft three-day programme, shared so you can see the shape of the Fest. Each day has its own focus, venue and audience. The confirmed 2027 programme, with dates and speakers, will be published here and sent to the update list first.</p>
 
         </header>
 
@@ -848,7 +849,10 @@ function SponsorPage() {
 function TicketsPage() {
 
   if (new URLSearchParams(window.location.search).has('reference') || new URLSearchParams(window.location.search).has('trxref')) return <div className="site-shell"><SiteHeader navigateTo={navigate} /><main className="ticket-success-page"><PaymentReturn /></main><SiteFooter navigateTo={navigate} /></div>;
-  return <PageShell title="Get Your Ticket" subtitle="Ticketing"><TicketRegistration onComplete={() => navigate('/ticket-success')} /></PageShell>;
+  // Ticket sales are paused until the 2027 dates are fixed. Set to true to reopen registration.
+  const ticketsOpen = false;
+  if (ticketsOpen) return <PageShell title="Get Your Ticket" subtitle="Ticketing"><TicketRegistration onComplete={() => navigate('/ticket-success')} /></PageShell>;
+  return <PageShell title="Tickets" subtitle="Ticketing"><div className="ticket-card" style={{ gap: 14, maxWidth: 700 }}><h2>Tickets open with the 2027 dates.</h2><p>AgriTech Fest has moved to 2027. Registration will reopen as soon as the new dates are confirmed. Join the update list and we will tell you first.</p><InlineSignup label="Notify me when tickets open" /></div></PageShell>;
 
 }
 
@@ -904,7 +908,7 @@ function BattlefieldPage() {
 
           <h2 id="battlefield-hero-title">Where ideas face the <em>real world.</em></h2>
 
-          <p>The flagship student innovation competition of Kano Agri-Tech Fest 2026. This is where young innovators prove that their ideas can survive the real world.</p>
+          <p>The flagship student innovation competition of Kano Agri-Tech Fest 2027. This is where young innovators prove that their ideas can survive the real world.</p>
 
           <div className="battlefield-page-actions"><button className="button button-lime" onClick={openApplication}>{applicationOpen ? 'Continue application' : 'Enter the Battlefield'}</button><span>15–20 minutes · progress saves automatically</span></div>
 
@@ -912,7 +916,7 @@ function BattlefieldPage() {
 
         <div className="battlefield-page-visual" role="img" aria-label="Young agricultural innovators working in the field">
 
-          <div className="battlefield-visual-badge"><Trophy size={20} /><span>AgriTech Fest 2026</span><strong>Innovation arena</strong></div>
+          <div className="battlefield-visual-badge"><Trophy size={20} /><span>AgriTech Fest 2027</span><strong>Innovation arena</strong></div>
 
         </div>
 
@@ -1001,7 +1005,7 @@ const faqItems = [
   ['What is AgriTech Fest?', 'AgriTech Fest is e360 Africa’s flagship agricultural technology conference, bringing together ambitious innovators, founders, investors, farmers, operators, researchers, policymakers, development organisations, students and technology enthusiasts to connect, collaborate and celebrate innovation shaping agriculture across Africa.'],
 
 
-  ['Is attendance virtual or in-person?', 'AgriTech Fest 2026 is primarily an in-person experience, designed around face-to-face conversations, exhibitions, demonstrations and networking.'],
+  ['Is attendance virtual or in-person?', 'AgriTech Fest 2027 is primarily an in-person experience, designed around face-to-face conversations, exhibitions, demonstrations and networking.'],
 
   ['Why should I attend?', 'Come to discover emerging agricultural technologies, learn from industry leaders, meet potential customers and partners, connect with investors and innovators, experience practical demonstrations and build relationships across the agricultural ecosystem.'],
 
@@ -1059,11 +1063,11 @@ function SponsorsPartnersPage() {
 
     ['Headline Sponsors', []],
 
-    ['Supporting Partners', ['e360 AFRICA', 'KANO STATE']],
+    ['Supporting Partners', ['e360 AFRICA']],
 
     ['Ecosystem Partners', ['BUK', 'ABCOAD']],
 
-    ['Media Partners', ['Cool FM', 'Wazobia FM']],
+    ['Media Partners', []],
 
     ['Community Partners', []],
 
@@ -1087,11 +1091,11 @@ function SponsorsPartnersPage() {
 
       <div className="partners-page">
 
-        <section className="partners-page-hero"><div><span>Partnership with purpose</span><h2>Put your organisation where agriculture meets <em>innovation.</em></h2><p>Build meaningful visibility and relationships with the people shaping technology, food systems, youth and agricultural transformation.</p><div><button className="button button-lime" onClick={() => navigate('/sponsor')}>Become a sponsor</button><a href="/downloads/agritech-fest-2026-sponsorship-exhibitor-prospectus.pdf" download>Download sponsorship prospectus</a></div></div><aside className="partners-headline-placeholder" aria-label="Headline sponsor space" /></section>
+        <section className="partners-page-hero"><div><span>Partnership with purpose</span><h2>Put your organisation where agriculture meets <em>innovation.</em></h2><p>Build meaningful visibility and relationships with the people shaping technology, food systems, youth and agricultural transformation.</p><div><button className="button button-lime" onClick={() => navigate('/sponsor')}>Become a sponsor</button><a href="/sponsor" onClick={(e) => { e.preventDefault(); navigate('/sponsor'); }}>Request the 2027 prospectus</a></div></div><aside className="partners-headline-placeholder" aria-label="Headline sponsor space" /></section>
 
         <section className="partners-benefits">{benefits.map(([title,copy],index) => <article key={title}><span>0{index + 1}</span><Sparkles size={19} /><h3>{title}</h3><p>{copy}</p></article>)}</section>
 
-        <section className="partners-roster"><header><p className="eyebrow"><span /> The ecosystem behind the festival</p><h2>Built with partners who believe in <em>what comes next.</em></h2></header><div>{partnerGroups.map(([title,items]) => <section key={title}><h3>{title}</h3><div>{items.map(item => <span key={item}>{item}</span>)}</div></section>)}</div></section>
+        <section className="partners-roster"><header><p className="eyebrow"><span /> The ecosystem behind the festival</p><h2>Built with partners who believe in <em>what comes next.</em></h2></header><div>{partnerGroups.map(([title,items]) => <section key={title}><h3>{title}</h3><div>{(items as readonly string[]).length ? (items as readonly string[]).map(item => <span key={item}>{item}</span>) : <span>Announcing soon</span>}</div></section>)}</div></section>
 
         <section className="partners-marquee"><span>Supported by</span><PartnerMarquee /></section>
 
@@ -1357,45 +1361,45 @@ function App() {
 
     const pageTitles: Record<string, string> = {
 
-      '/': 'AgriTech Fest 2026 — Where the Future of Food Begins',
+      '/': 'AgriTech Fest 2027 — Where the Future of Food Begins',
 
-      '/about': 'About — AgriTech Fest 2026',
+      '/about': 'About — AgriTech Fest 2027',
 
-      '/programme': 'Programme — AgriTech Fest 2026',
+      '/programme': 'Programme — AgriTech Fest 2027',
 
-      '/speakers': 'Speakers & Keynotes — AgriTech Fest 2026',
+      '/speakers': 'Speakers & Keynotes — AgriTech Fest 2027',
 
-      '/exhibit': 'Exhibit at AgriTech Fest 2026',
+      '/exhibit': 'Exhibit at AgriTech Fest 2027',
 
-      '/sponsors-partners': 'Sponsors & Partners — AgriTech Fest 2026',
+      '/sponsors-partners': 'Sponsors & Partners — AgriTech Fest 2027',
 
-      '/sponsor': 'Become a Sponsor — AgriTech Fest 2026',
+      '/sponsor': 'Become a Sponsor — AgriTech Fest 2027',
 
-      '/founders-mixer': 'The Founders’ Table — AgriTech Fest 2026',
+      '/founders-mixer': 'The Founders’ Table — AgriTech Fest 2027',
 
-      '/tickets': 'Get Your Ticket — AgriTech Fest 2026',
+      '/tickets': 'Get Your Ticket — AgriTech Fest 2027',
 
-      '/ticket-success': 'Your Ticket — AgriTech Fest 2026',
+      '/ticket-success': 'Your Ticket — AgriTech Fest 2027',
 
-      '/battlefield': 'AgriTech Battlefield — AgriTech Fest 2026',
+      '/battlefield': 'AgriTech Battlefield — AgriTech Fest 2027',
 
-      '/media': 'Media Accreditation — AgriTech Fest 2026',
+      '/media': 'Media Accreditation — AgriTech Fest 2027',
 
-      '/get-involved': 'Get Involved — AgriTech Fest 2026',
+      '/get-involved': 'Get Involved — AgriTech Fest 2027',
 
-      '/faq': 'Frequently Asked Questions — AgriTech Fest 2026',
+      '/faq': 'Frequently Asked Questions — AgriTech Fest 2027',
 
 
 
-      '/contact': 'Contact — AgriTech Fest 2026',
+      '/contact': 'Contact — AgriTech Fest 2027',
 
-      '/privacy': 'Privacy Policy — AgriTech Fest 2026',
+      '/privacy': 'Privacy Policy — AgriTech Fest 2027',
 
-      '/terms': 'Terms & Conditions — AgriTech Fest 2026',
+      '/terms': 'Terms & Conditions — AgriTech Fest 2027',
 
     };
 
-    document.title = location.pathname.startsWith('/admin') ? 'Admin Dashboard — AgriTech Fest 2026' : (siteLive === false || location.pathname === '/maintenance' ? 'Something good is growing — AgriTech Fest 2026' : (pageTitles[location.pathname] ?? 'AgriTech Fest 2026'));
+    document.title = location.pathname.startsWith('/admin') ? 'Admin Dashboard — AgriTech Fest 2027' : (siteLive === false || location.pathname === '/maintenance' ? 'Something good is growing — AgriTech Fest 2027' : (pageTitles[location.pathname] ?? 'AgriTech Fest 2027'));
 
   }, [location.pathname, siteLive]);
 
